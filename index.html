@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Kanit',sans-serif;-webkit-tap-highlight-color:transparent}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e8a,#ff6fa5,#ffc1cc,#ffd6e8);
+    background-size:400% 400%;
+    animation:gradientMove 14s ease infinite;
+    overflow:hidden;
+    text-align:center;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* floating background hearts */
+.bg-heart{
+    position:fixed;
+    font-size:18px;
+    opacity:.15;
+    animation:floatBg 12s linear infinite;
+    pointer-events:none;
+}
+@keyframes floatBg{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+
+.card{
+    background:rgba(255,255,255,.22);
+    backdrop-filter:blur(30px);
+    padding:45px 28px;
+    border-radius:35px;
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 40px 120px rgba(0,0,0,.25);
+    max-width:520px;
+    width:95%;
+    color:#fff;
+    animation:fadeIn .9s cubic-bezier(.22,1,.36,1);
+    position:relative;
+    z-index:2;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+
+h1{font-family:'Great Vibes',cursive;font-size:46px;margin-bottom:4px;text-shadow:0 10px 25px rgba(0,0,0,.3)}
+
+.valentine-date{font-size:15px;margin-bottom:12px;letter-spacing:1px;background:linear-gradient(45deg,#fff,#ffe3ec);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;animation:softGlow 3s ease-in-out infinite}
+@keyframes softGlow{0%,100%{opacity:.75}50%{opacity:1}}
+
+.heart{font-size:30px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+p{margin:18px 0;font-size:16px;line-height:1.8}
+
+/* love meter */
+.love-meter{
+    margin-top:15px;
+    height:10px;
+    background:rgba(255,255,255,.3);
+    border-radius:20px;
+    overflow:hidden;
+}
+.love-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff2e75,#ff8fb1);
+    transition:width .6s cubic-bezier(.22,1,.36,1);
+}
+
+.counter-box{margin-top:18px;padding:18px 14px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);box-shadow:0 15px 40px rgba(0,0,0,.15)}
+.counter-title{font-size:14px;margin-bottom:12px;opacity:.95}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.time-item{background:linear-gradient(145deg,#fff,#ffe3ec);color:#ff2e75;padding:10px 5px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.12);transition:transform .25s ease}
+.time-item:hover{transform:translateY(-4px) scale(1.05)}
+.time-number{font-size:17px;font-weight:600;display:block}
+.time-label{font-size:11px;display:block}
+
+.btn{margin-top:20px;display:inline-block;padding:12px 26px;border-radius:50px;background:linear-gradient(45deg,#fff,#ffe3ec);color:#ff2e75;text-decoration:none;font-weight:600;transition:.25s ease;box-shadow:0 0 20px rgba(255,255,255,.7)}
+.btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 15px 35px rgba(255,46,117,.6)}
+
+.flower-btn{margin-top:18px;display:inline-block;padding:10px 22px;border-radius:50px;background:linear-gradient(45deg,#ff2e75,#ff8fb1);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 10px 25px rgba(255,46,117,.4);transition:.25s ease}
+.flower-btn:hover{transform:scale(1.08)}
+
+.bouquet{position:fixed;left:50%;bottom:-200px;transform:translateX(-50%) scale(.6);font-size:120px;opacity:0;transition:.8s cubic-bezier(.22,1,.36,1);z-index:10}
+.bouquet.show{transform:translate(-50%,-50%) scale(1);opacity:1;bottom:50%}
+.bouquet.hide{transform:translateX(-50%) scale(.6);opacity:0;bottom:-200px}
+
+.popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);opacity:0;background:linear-gradient(135deg,#fff,#ffe6f0);color:#ff2e75;padding:35px;border-radius:25px;box-shadow:0 30px 90px rgba(0,0,0,.35);text-align:center;transition:.4s cubic-bezier(.22,1,.36,1);z-index:5;max-width:320px}
+.popup.active{transform:translate(-50%,-50%) scale(1);opacity:1}
+.popup h2{font-family:'Great Vibes',cursive;font-size:34px;margin-bottom:12px}
+
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.3s ease;backdrop-filter:blur(6px);z-index:4}
+.overlay.active{opacity:1;pointer-events:all}
+
+.reaction{position:fixed;top:15%;left:50%;transform:translateX(-50%) scale(0);font-size:28px;font-weight:600;color:#fff;text-shadow:0 5px 15px rgba(0,0,0,.4);transition:.5s cubic-bezier(.22,1,.36,1);z-index:20}
+.reaction.show{transform:translateX(-50%) scale(1)}
+
+.tap-heart{
+    position:fixed;
+    font-size:28px;
+    cursor:pointer;
+    animation:pop .4s ease;
+}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+
+canvas{position:fixed;inset:0;pointer-events:none;z-index:15}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+    <h1>Happy Valentine's Day</h1>
+    <div class="valentine-date">February 14th, Valentine's Day 💖</div>
+    <div class="heart">❤️</div>
+    <p> ขอบคุณที่เข้ามาเป็นความสุขในชีวิตของเค้าน้าาา 💕</p>
+
+    <div class="love-meter"><div class="love-fill" id="loveFill"></div></div>
+
+    <div class="counter-box">
+        <div class="counter-title"> เราคบกันมากี่ปีแล้ววว 💖 </div>
+        <div class="time-grid">
+            <div class="time-item"><span class="time-number" id="years">0</span><span class="time-label">ปี</span></div>
+            <div class="time-item"><span class="time-number" id="months">0</span><span class="time-label">เดือน</span></div>
+            <div class="time-item"><span class="time-number" id="days">0</span><span class="time-label">วัน</span></div>
+            <div class="time-item"><span class="time-number" id="hours">0</span><span class="time-label">ชม.</span></div>
+            <div class="time-item"><span class="time-number" id="minutes">0</span><span class="time-label">นาที</span></div>
+            <div class="time-item"><span class="time-number" id="seconds">0</span><span class="time-label">วิ</span></div>
+        </div>
+    </div>
+
+    <a href="#" class="btn" id="openBtn"> กดเพื่อรับความรักจากเค้า 💌 </a>
+</div>
+
+<div class="bouquet" id="bouquet">💐</div>
+<div class="overlay" id="overlay"></div>
+<div class="reaction" id="reaction"> ดอกไม้น่ารักไหม 💖✨ </div>
+
+<div class="popup" id="popup">
+    <h2>I Love You</h2>
+    <p> สุขสันต์วันวาเลนไทน์นะคนเก่งของเค้า 🤍</p>
+    <p> ขอให้ปีนี้เธอมีแต่รอยยิ้ม มีแต่เรื่องดี ๆ เข้ามาในชีวิต และไม่ว่าจะเจออะไร ก็ขอให้รู้ไว้ว่ายังมีเค้าคอยอยู่ข้าง ๆ เสมอนะ </p>
+    <div class="flower-btn" id="flowerBtn">🌹 กดรับดอกไม้สิเธอ </div>
+</div>
+
+<script>
+const popup=document.getElementById('popup');
+const overlay=document.getElementById('overlay');
+const bouquet=document.getElementById('bouquet');
+const openBtn=document.getElementById('openBtn');
+const flowerBtn=document.getElementById('flowerBtn');
+const reaction=document.getElementById('reaction');
+const loveFill=document.getElementById('loveFill');
+
+let loveLevel=0;
+
+/* background hearts */
+for(let i=0;i<20;i++){
+    const h=document.createElement('div');
+    h.className='bg-heart';
+    h.textContent='💗';
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(8+Math.random()*6)+'s';
+    h.style.fontSize=(14+Math.random()*10)+'px';
+    document.body.appendChild(h);
+}
+
+/* tap mini game */
+document.body.addEventListener('click',e=>{
+    if(e.target.classList.contains('btn')||e.target.classList.contains('flower-btn'))return;
+    const heart=document.createElement('div');
+    heart.className='tap-heart';
+    heart.textContent='💖';
+    heart.style.left=e.clientX+'px';
+    heart.style.top=e.clientY+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),600);
+
+    loveLevel=Math.min(100,loveLevel+2);
+    loveFill.style.width=loveLevel+'%';
+
+    if(loveLevel===100){
+        triggerConfetti();
+        reaction.textContent='รักเธอที่สุดเลยยย 💕';
+        reaction.classList.add('show');
+        setTimeout(()=>reaction.classList.remove('show'),2500);
+        loveLevel=0;
+        setTimeout(()=>loveFill.style.width='0%',600);
+    }
+});
+
+openBtn.addEventListener('click',e=>{
+    e.preventDefault();
+    popup.classList.add('active');
+    overlay.classList.add('active');
+});
+
+overlay.addEventListener('click',()=>{
+    popup.classList.remove('active');
+    overlay.classList.remove('active');
+});
+
+flowerBtn.addEventListener('click',()=>{
+    bouquet.classList.add('show');
+    reaction.textContent='น่าร๊ากกกก 💖✨';
+    reaction.classList.add('show');
+    setTimeout(()=>reaction.classList.remove('show'),2500);
+    setTimeout(()=>bouquet.classList.remove('show'),2800);
+});
+
+/* confetti */
+const canvas=document.getElementById('confetti');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function triggerConfetti(){
+    for(let i=0;i<80;i++){
+        const x=Math.random()*canvas.width;
+        const y=Math.random()*canvas.height;
+        ctx.fillStyle=['#ff2e75','#ff8fb1','#ffffff'][Math.floor(Math.random()*3)];
+        ctx.fillRect(x,y,6,6);
+    }
+    setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),800);
+}
+
+const startDate=new Date(2023,10,10,0,0,0);
+function updateCounter(){
+    const now=new Date();
+    let seconds=Math.floor((now-startDate)/1000);
+    let minutes=Math.floor(seconds/60);
+    let hours=Math.floor(minutes/60);
+    let years=now.getFullYear()-startDate.getFullYear();
+    let months=now.getMonth()-startDate.getMonth();
+    let days=now.getDate()-startDate.getDate();
+    if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+    if(months<0){years--;months+=12}
+    document.getElementById('years').textContent=years;
+    document.getElementById('months').textContent=months;
+    document.getElementById('days').textContent=days;
+    document.getElementById('hours').textContent=hours%24;
+    document.getElementById('minutes').textContent=minutes%60;
+    document.getElementById('seconds').textContent=seconds%60;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+</script>
+
+</body>
+</html>
